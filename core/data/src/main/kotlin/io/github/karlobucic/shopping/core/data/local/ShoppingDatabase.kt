@@ -7,4 +7,8 @@ import androidx.room.RoomDatabase
     entities = [GroupEntity::class, ShoppingListEntity::class, ShoppingItemEntity::class],
     version = 1,
 )
-internal abstract class ShoppingDatabase : RoomDatabase()
+internal abstract class ShoppingDatabase : RoomDatabase() {
+    abstract fun groupDao(): GroupDao
+    abstract fun shoppingListDao(): ShoppingListDao
+    abstract fun shoppingItemDao(): ShoppingItemDao
+}
