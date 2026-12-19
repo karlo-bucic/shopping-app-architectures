@@ -21,3 +21,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "shopping-app-architectures"
+
+include(":core:data")
