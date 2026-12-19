@@ -29,14 +29,11 @@ without a scope, and the rules from
 
 ```
 <type>: <subject>
-
-<body>
 ```
 
 - **Subject**: imperative mood ("add", not "added"), lowercase after the
   type, at most 50 characters, no period at the end.
-- **Body** (optional): a blank line after the subject, then what changed and
-  why, not how. Wrap lines at 72 characters.
+- **No body**: the message is the subject line only.
 - **Atomic**: one logical change per commit. The project builds and all tests
   pass after every commit.
 - **Tests** go in the same commit as the code they cover, or in the commit
