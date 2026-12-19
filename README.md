@@ -1,0 +1,43 @@
+# Shopping App Architectures
+
+A simple Android shopping list app implemented in four common architectures,
+with unit tests for each, to compare code size, testability and complexity.
+
+The app is intentionally small. The goal is not a feature-rich product but a
+fair, side-by-side comparison of architectures built on the same data layer.
+
+## Architectures
+
+| Module  | Architecture                      | Status  |
+|---------|-----------------------------------|---------|
+| `mvvm`  | MVVM                              | Planned |
+| `mvp`   | MVP                               | Planned |
+| `mvi`   | MVI                               | Planned |
+| `clean` | MVVM + Clean Architecture         | Planned |
+
+## The app
+
+Users keep several shopping lists grouped by category (for example the group
+"Food" holds "Weekly shopping" and "Barbecue"). Inside a list they tick off the
+items they have bought. Prices are not tracked.
+
+- **My lists**: lists under their group headers, progress per list (3/8),
+  a check mark on completed lists, a group filter and a button for a new list.
+- **List detail**: items with a checkbox and quantity, bought items struck
+  through at the bottom, quick add field, "Delete list" and "Delete bought".
+
+## Tech stack
+
+Kotlin, Jetpack Compose, Room, Coroutines and Flow, JUnit.
+
+## Building
+
+Requirements: JDK 17 and the Android SDK (API 36).
+
+```sh
+./gradlew build
+```
+
+## License
+
+[MIT](LICENSE)
