@@ -3,4 +3,6 @@
     <string name="list_progress">%1$d od %2$d kupljeno</string>
     <string name="list_completed">Sve kupljeno</string>
     <string name="list_empty">Prazna lista</string>
+    <string name="all_groups">Sve</string>
+    <string name="new_group">Nova grupa</string>
 </resources>
