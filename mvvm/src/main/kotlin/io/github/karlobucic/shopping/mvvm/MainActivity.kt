@@ -6,10 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.karlobucic.shopping.core.ui.theme.ShoppingTheme
-import io.github.karlobucic.shopping.mvvm.lists.ListsScreen
-import io.github.karlobucic.shopping.mvvm.lists.ListsViewModel
 
 class MainActivity : ComponentActivity() {
 
@@ -20,7 +17,7 @@ class MainActivity : ComponentActivity() {
         val repository = (application as ShoppingApplication).repository
         setContent {
             ShoppingTheme {
-                ListsScreen(viewModel = viewModel { ListsViewModel(repository) }, onListClick = {})
+                ShoppingNavHost(repository)
             }
         }
     }
