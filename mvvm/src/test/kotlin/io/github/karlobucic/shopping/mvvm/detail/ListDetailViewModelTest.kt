@@ -59,6 +59,40 @@ class ListDetailViewModelTest {
         assertEquals(emptyList<String>(), uiState.boughtItems.names())
     }
 
+    @Test
+    fun `deleting bought items keeps the rest`() = runViewModelTest {
+        repository.addItem(listId, "Mlijeko", quantity = 1)
+        repository.addItem(listId, "Kruh", quantity = 1)
+        viewModel.toggleItem(uiState.itemsToBuy.first())
+
+        viewModel.deleteBoughtItems()
+
+        assertEquals(listOf("Kruh"), uiState.itemsToBuy.names())
+        assertEquals(emptyList<String>(), uiState.boughtItems.names())
+    }
+
+    @Test
+    fun `list is deleted only after it is confirmed`() = runViewModelTest {
+        repository.addItem(listId, "Mlijeko", quantity = 1)
+
+        viewModel.askToDeleteList()
+        assertEquals(true, viewModel.isConfirmingDelete.value)
+        assertEquals(false, uiState.isDeleted)
+
+        viewModel.deleteList()
+        assertEquals(false, viewModel.isConfirmingDelete.value)
+        assertEquals(ListDetailUiState(isDeleted = true), uiState)
+    }
+
+    @Test
+    fun `cancelled delete keeps the list`() = runViewModelTest {
+        viewModel.askToDeleteList()
+        viewModel.cancelDeleteList()
+
+        assertEquals(false, viewModel.isConfirmingDelete.value)
+        assertEquals(false, uiState.isDeleted)
+    }
+
     private fun List<ShoppingItem>.names(): List<String> = map { it.name }
 
     private fun runViewModelTest(body: suspend TestScope.() -> Unit) = runTest {
