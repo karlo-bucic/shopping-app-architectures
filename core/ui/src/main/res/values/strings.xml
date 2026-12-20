@@ -6,4 +6,7 @@
     <string name="all_groups">Sve</string>
     <string name="new_group">Nova grupa</string>
     <string name="item_quantity">×%1$d</string>
+    <string name="add_item">Dodaj stavku</string>
+    <string name="increase_quantity">Povećaj količinu</string>
+    <string name="decrease_quantity">Smanji količinu</string>
 </resources>
