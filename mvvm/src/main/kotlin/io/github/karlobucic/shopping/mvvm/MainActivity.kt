@@ -6,8 +6,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.material3.Surface
+import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.karlobucic.shopping.core.ui.theme.ShoppingTheme
+import io.github.karlobucic.shopping.mvvm.lists.ListsScreen
+import io.github.karlobucic.shopping.mvvm.lists.ListsViewModel
 
 class MainActivity : ComponentActivity() {
 
@@ -15,9 +17,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val lightBars = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
         enableEdgeToEdge(statusBarStyle = lightBars, navigationBarStyle = lightBars)
+        val repository = (application as ShoppingApplication).repository
         setContent {
             ShoppingTheme {
-                Surface {}
+                ListsScreen(viewModel = viewModel { ListsViewModel(repository) }, onListClick = {})
             }
         }
     }
