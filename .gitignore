@@ -24,3 +24,7 @@ captures/
 # OS
 .DS_Store
 Thumbs.db
+
+# Java crash logs
+hs_err_pid*.log
+replay_pid*.log
