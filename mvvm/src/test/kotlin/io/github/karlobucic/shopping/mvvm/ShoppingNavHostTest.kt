@@ -55,5 +55,18 @@ class ShoppingNavHostTest {
         composeRule.onNodeWithText("Moje liste").assertIsDisplayed()
         composeRule.onNodeWithText("Tjedna kupovina").assertIsDisplayed()
         composeRule.onNodeWithText("Roštilj").assertDoesNotExist()
+        composeRule.onNodeWithText("Još nemaš nijednu listu").assertDoesNotExist()
+    }
+
+    @Test
+    fun `message is shown when the last list is deleted`() {
+        listOf("Roštilj", "Tjedna kupovina").forEach { name ->
+            composeRule.onNodeWithText(name).performClick()
+            composeRule.onNodeWithContentDescription("Više opcija").performClick()
+            composeRule.onNodeWithText("Obriši listu").performClick()
+            composeRule.onNodeWithText("Obriši").performClick()
+        }
+
+        composeRule.onNodeWithText("Još nemaš nijednu listu").assertIsDisplayed()
     }
 }

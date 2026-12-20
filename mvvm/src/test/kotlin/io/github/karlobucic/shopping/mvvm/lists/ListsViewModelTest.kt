@@ -105,6 +105,17 @@ class ListsViewModelTest {
         assertEquals(setOf("Alati"), shownLists().keys)
     }
 
+    @Test
+    fun `lists are empty only after they are loaded`() = runTest {
+        assertEquals(false, viewModel.uiState.value.isEmpty)
+
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        assertEquals(true, viewModel.uiState.value.isEmpty)
+
+        repository.addList("Tjedna kupovina", repository.addGroup("Hrana"))
+        assertEquals(false, viewModel.uiState.value.isEmpty)
+    }
+
     private fun shownLists(): Map<String, List<String>> =
         viewModel.uiState.value.sections.associate { section -> section.group.name to section.lists.map { it.name } }
 

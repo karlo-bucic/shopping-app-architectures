@@ -77,6 +77,18 @@ class ListDetailScreenTest {
     }
 
     @Test
+    fun `message is shown when the last item is deleted`() {
+        composeRule.onNodeWithText("Mlijeko").performClick()
+        composeRule.onNodeWithText("Kruh").performClick()
+        composeRule.onNodeWithText("Na listi još nema stavki").assertDoesNotExist()
+
+        composeRule.onNodeWithContentDescription("Više opcija").performClick()
+        composeRule.onNodeWithText("Obriši kupljene").performClick()
+
+        composeRule.onNodeWithText("Na listi još nema stavki").assertIsDisplayed()
+    }
+
+    @Test
     fun `screen closes after the list is deleted`() {
         composeRule.onNodeWithContentDescription("Više opcija").performClick()
         composeRule.onNodeWithText("Obriši listu").performClick()
