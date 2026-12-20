@@ -19,6 +19,7 @@ private val ShoppingShapes = Shapes(
 private val ShoppingTypography = Typography().run {
     copy(
         headlineMedium = headlineMedium.copy(fontWeight = FontWeight.Medium),
+        headlineSmall = headlineSmall.copy(fontWeight = FontWeight.Medium),
         titleLarge = titleLarge.copy(fontWeight = FontWeight.Medium),
     )
 }

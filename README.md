@@ -10,7 +10,7 @@ fair, side-by-side comparison of architectures built on the same data layer.
 
 | Module  | Architecture                      | Status  |
 |---------|-----------------------------------|---------|
-| `mvvm`  | MVVM                              | Planned |
+| `mvvm`  | MVVM                              | Done    |
 | `mvp`   | MVP                               | Planned |
 | `mvi`   | MVI                               | Planned |
 | `clean` | MVVM + Clean Architecture         | Planned |
