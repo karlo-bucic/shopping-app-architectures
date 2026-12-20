@@ -76,6 +76,8 @@ class ListsViewModel(
                 else -> form.selectedGroupId ?: findOrAddGroup(DEFAULT_GROUP_NAME)
             }
             repository.addList(form.name.trim(), groupId)
+            // Otherwise the filter would hide the list that was just added.
+            if (selectedGroupId.value != groupId) selectedGroupId.value = null
         }
     }
 

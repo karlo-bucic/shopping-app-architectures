@@ -2,7 +2,10 @@ package io.github.karlobucic.shopping.mvvm.lists
 
 import io.github.karlobucic.shopping.core.testing.FakeShoppingRepository
 import io.github.karlobucic.shopping.core.testing.MainDispatcherRule
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -10,6 +13,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class ListsViewModelNewListTest {
 
     @get:Rule
@@ -123,6 +127,24 @@ class ListsViewModelNewListTest {
         viewModel.toggleNewListGroup(1)
 
         assertEquals(NewListUiState(), viewModel.newList.value)
+    }
+
+    @Test
+    fun `filter is cleared when it would hide the new list`() = runTest {
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        val food = repository.addGroup("Hrana")
+        repository.addList("Tjedna kupovina", food)
+        viewModel.selectGroup(food)
+
+        viewModel.changeNewListName("Roštilj")
+        viewModel.toggleNewListGroup(food)
+        viewModel.saveNewList()
+        assertEquals(food, viewModel.uiState.value.selectedGroupId)
+
+        viewModel.openNewList()
+        viewModel.changeNewListName("Ljekarna")
+        viewModel.saveNewList()
+        assertNull(viewModel.uiState.value.selectedGroupId)
     }
 
     @Test
