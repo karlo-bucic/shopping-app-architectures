@@ -5,4 +5,5 @@
     <string name="list_empty">Prazna lista</string>
     <string name="all_groups">Sve</string>
     <string name="new_group">Nova grupa</string>
+    <string name="item_quantity">×%1$d</string>
 </resources>
