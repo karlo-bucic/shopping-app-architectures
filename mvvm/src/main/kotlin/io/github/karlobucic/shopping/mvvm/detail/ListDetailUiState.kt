@@ -10,4 +10,6 @@ data class ListDetailUiState(
     val itemsToBuy: List<ShoppingItem> = emptyList(),
     val boughtItems: List<ShoppingItem> = emptyList(),
     val isDeleted: Boolean = false,
-)
+) {
+    val itemCount: Int get() = itemsToBuy.size + boughtItems.size
+}

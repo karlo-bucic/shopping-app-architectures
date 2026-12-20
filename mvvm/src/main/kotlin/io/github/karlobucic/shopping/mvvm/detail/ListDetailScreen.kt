@@ -29,6 +29,7 @@ import io.github.karlobucic.shopping.core.ui.component.BoughtItemsLabel
 import io.github.karlobucic.shopping.core.ui.component.DeleteListDialog
 import io.github.karlobucic.shopping.core.ui.component.ListDetailHeader
 import io.github.karlobucic.shopping.core.ui.component.ListDetailTopBar
+import io.github.karlobucic.shopping.core.ui.component.NoItemsMessage
 import io.github.karlobucic.shopping.core.ui.component.ShoppingItemRow
 import io.github.karlobucic.shopping.core.ui.theme.GroupColors
 import io.github.karlobucic.shopping.core.ui.theme.groupColors
@@ -109,7 +110,7 @@ private fun ListDetailContent(
                 name = uiState.name,
                 groupName = group.name,
                 boughtCount = uiState.boughtItems.size,
-                itemCount = uiState.itemsToBuy.size + uiState.boughtItems.size,
+                itemCount = uiState.itemCount,
                 colors = colors,
             )
         }
@@ -121,6 +122,9 @@ private fun ListDetailContent(
             ) {
                 addItemField()
             }
+        }
+        if (uiState.itemCount == 0) {
+            item { NoItemsMessage(colors) }
         }
         shoppingItems(uiState.itemsToBuy, colors, onItemToggle)
         if (uiState.boughtItems.isNotEmpty()) {

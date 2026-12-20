@@ -92,6 +92,7 @@ class ListsViewModel(
             sections = visibleGroups.map { group ->
                 GroupSection(group, summaries.filter { it.group == group }.map { it.toListItem() })
             },
+            isEmpty = summaries.isEmpty(),
         )
     }
 

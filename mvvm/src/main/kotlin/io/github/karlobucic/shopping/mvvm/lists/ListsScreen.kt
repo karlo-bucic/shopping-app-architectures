@@ -33,6 +33,7 @@ import io.github.karlobucic.shopping.core.ui.component.GroupHeader
 import io.github.karlobucic.shopping.core.ui.component.GroupOption
 import io.github.karlobucic.shopping.core.ui.component.NewListForm
 import io.github.karlobucic.shopping.core.ui.component.NewListSheet
+import io.github.karlobucic.shopping.core.ui.component.NoListsMessage
 import io.github.karlobucic.shopping.core.ui.component.ShoppingListCard
 import io.github.karlobucic.shopping.core.ui.theme.groupColors
 import io.github.karlobucic.shopping.mvvm.R
@@ -100,6 +101,9 @@ private fun ListsContent(
             item { ListsTitle(Modifier.padding(horizontal = ScreenPadding)) }
             if (uiState.groups.isNotEmpty()) {
                 item { GroupFilter(uiState.groups, uiState.selectedGroupId, onGroupSelect) }
+            }
+            if (uiState.isEmpty) {
+                item { NoListsMessage() }
             }
             uiState.sections.forEach { section ->
                 val colors = groupColors(section.group.id)
