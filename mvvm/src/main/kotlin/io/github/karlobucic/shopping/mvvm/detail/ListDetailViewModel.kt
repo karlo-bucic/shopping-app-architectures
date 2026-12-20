@@ -27,6 +27,11 @@ class ListDetailViewModel(
     private val _newItem = MutableStateFlow(NewItemUiState())
     val newItem: StateFlow<NewItemUiState> = _newItem.asStateFlow()
 
+    private val _isConfirmingDelete = MutableStateFlow(false)
+
+    /** Whether the user is being asked to confirm deleting the list. */
+    val isConfirmingDelete: StateFlow<Boolean> = _isConfirmingDelete.asStateFlow()
+
     fun toggleItem(item: ShoppingItem) {
         viewModelScope.launch { repository.updateItem(item.copy(isBought = !item.isBought)) }
     }
@@ -57,6 +62,23 @@ class ListDetailViewModel(
         }
     }
 
+    fun deleteBoughtItems() {
+        viewModelScope.launch { repository.deleteBoughtItems(listId) }
+    }
+
+    fun askToDeleteList() {
+        _isConfirmingDelete.value = true
+    }
+
+    fun cancelDeleteList() {
+        _isConfirmingDelete.value = false
+    }
+
+    fun deleteList() {
+        _isConfirmingDelete.value = false
+        viewModelScope.launch { repository.deleteList(listId) }
+    }
+
     private fun createUiState(summary: ShoppingListSummary?, items: List<ShoppingItem>): ListDetailUiState {
         val (boughtItems, itemsToBuy) = items.partition { it.isBought }
         return ListDetailUiState(
@@ -64,6 +86,7 @@ class ListDetailViewModel(
             group = summary?.group,
             itemsToBuy = itemsToBuy,
             boughtItems = boughtItems,
+            isDeleted = summary == null,
         )
     }
 
