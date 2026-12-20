@@ -15,4 +15,8 @@
     <string name="new_group_name">Naziv nove grupe</string>
     <string name="default_group_hint">Bez odabira lista ide u Ostalo</string>
     <string name="save_list">Spremi listu</string>
+    <string name="delete_list_title">Obrisati listu?</string>
+    <string name="delete_list_message">Lista „%1$s” i sve njezine stavke trajno će se obrisati.</string>
+    <string name="cancel">Odustani</string>
+    <string name="delete">Obriši</string>
 </resources>
