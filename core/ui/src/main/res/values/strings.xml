@@ -13,6 +13,8 @@
     <string name="more_options">Više opcija</string>
     <string name="delete_bought">Obriši kupljene</string>
     <string name="delete_list">Obriši listu</string>
+    <string name="list_count">%1$d/%2$d</string>
+    <string name="bought_items">Kupljeno · %1$d</string>
     <string name="new_list">Nova lista</string>
     <string name="list_name">Naziv</string>
     <string name="group">Grupa</string>
