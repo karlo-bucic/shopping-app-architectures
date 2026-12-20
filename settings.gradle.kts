@@ -24,3 +24,4 @@ rootProject.name = "shopping-app-architectures"
 
 include(":core:data")
 include(":core:testing")
+include(":core:ui")
