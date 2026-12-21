@@ -129,7 +129,7 @@ private fun ListsContent(
 @Composable
 private fun ListsTitle(modifier: Modifier = Modifier) {
     val today = remember { LocalDate.now().format(DateFormat).replaceFirstChar { it.uppercase() } }
-    Column(modifier = modifier) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = modifier) {
         Text(
             text = today,
             style = MaterialTheme.typography.bodyMedium,
