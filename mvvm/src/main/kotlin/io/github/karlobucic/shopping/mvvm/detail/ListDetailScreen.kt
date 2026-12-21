@@ -57,7 +57,7 @@ fun ListDetailScreen(
                     .windowInsetsPadding(
                         ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
                     )
-                    .padding(horizontal = ScreenPadding, vertical = 8.dp),
+                    .padding(start = ScreenPadding, top = 8.dp, end = ScreenPadding, bottom = 20.dp),
             )
         },
     ) { innerPadding ->
