@@ -3,22 +3,10 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Shopping cart -->
     <path
-        android:pathData="M32,35 H37 L43,62 H70 L76,42 H38.6"
+        android:pathData="M36,43 L40,47 L47,39 M54,43 H72 M36,65 L40,69 L47,61 M54,65 H72"
         android:strokeColor="#7F77DD"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:strokeWidth="5" />
-    <!-- Wheels -->
-    <path
-        android:fillColor="#7F77DD"
-        android:pathData="M42.5,70 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0 M63.5,70 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
-    <!-- Check mark in the basket -->
-    <path
-        android:pathData="M49,52 L54.5,57 L64,47"
-        android:strokeColor="#7F77DD"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="4" />
 </vector>
