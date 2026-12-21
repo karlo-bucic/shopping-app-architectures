@@ -44,4 +44,21 @@ subprojects {
             txt.required.set(false)
         }
     }
+
+    // Same measurement for the unit tests, for the ratio of test to production code.
+    tasks.register<Detekt>("detektTest") {
+        description = "Measures the unit test code."
+        setSource(files("src/test/kotlin"))
+        config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+        buildUponDefaultConfig = true
+        ignoreFailures = true
+        reports.md.outputLocation.set(layout.buildDirectory.file("reports/detekt/test.md"))
+        reports.xml.outputLocation.set(layout.buildDirectory.file("reports/detekt/test.xml"))
+    }
+
+    // Everything scripts/metrics.py reads.
+    tasks.register("metricsReports") {
+        description = "Creates the reports used to compare the architectures."
+        dependsOn("detekt", "detektTest", "testDebugUnitTest", "koverXmlReportDebug")
+    }
 }
