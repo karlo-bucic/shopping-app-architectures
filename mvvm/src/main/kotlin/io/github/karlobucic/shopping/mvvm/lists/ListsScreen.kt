@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -20,7 +18,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -31,6 +28,7 @@ import io.github.karlobucic.shopping.core.ui.component.AllGroupsChip
 import io.github.karlobucic.shopping.core.ui.component.GroupChip
 import io.github.karlobucic.shopping.core.ui.component.GroupHeader
 import io.github.karlobucic.shopping.core.ui.component.GroupOption
+import io.github.karlobucic.shopping.core.ui.component.NewListButton
 import io.github.karlobucic.shopping.core.ui.component.NewListForm
 import io.github.karlobucic.shopping.core.ui.component.NewListSheet
 import io.github.karlobucic.shopping.core.ui.component.NoListsMessage
@@ -84,14 +82,7 @@ private fun ListsContent(
     onNewListClick: () -> Unit,
 ) {
     Scaffold(
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = onNewListClick,
-                containerColor = MaterialTheme.colorScheme.primary,
-            ) {
-                Icon(painterResource(UiR.drawable.ic_add), contentDescription = stringResource(UiR.string.new_list))
-            }
-        },
+        floatingActionButton = { NewListButton(onClick = onNewListClick) },
     ) { innerPadding ->
         LazyColumn(
             contentPadding = innerPadding + PaddingValues(top = 16.dp, bottom = 88.dp),
