@@ -1,0 +1,12 @@
+# Only the changes to detekt's default rules. The same file is used for every
+# architecture, so the numbers stay comparable.
+
+naming:
+  FunctionNaming:
+    # Composable functions are named like classes.
+    ignoreAnnotated: ['Composable']
+
+complexity:
+  LongParameterList:
+    # Stateless composables take their state and callbacks as parameters.
+    ignoreAnnotated: ['Composable']
