@@ -38,6 +38,16 @@ Requirements: JDK 17 and the Android SDK (API 36).
 ./gradlew build
 ```
 
+## Measuring
+
+```sh
+python scripts/metrics.py
+```
+
+prints a table with size, complexity, tests and coverage of every
+architecture. See [docs/metrics.md](docs/metrics.md) for what the numbers
+mean.
+
 ## License
 
 [MIT](LICENSE)
