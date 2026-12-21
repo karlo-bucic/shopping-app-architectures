@@ -20,7 +20,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 
-/** Single line text field with a filled background. [label] is read out by screen readers. */
+/**
+ * Single line text field with a filled background. [label] is read out by screen readers.
+ * With [isFilled] false the background and error border are left to the caller.
+ */
 @Composable
 internal fun FilledInput(
     value: String,
@@ -30,10 +33,15 @@ internal fun FilledInput(
     modifier: Modifier = Modifier,
     placeholder: String? = null,
     isError: Boolean = false,
+    isFilled: Boolean = true,
 ) {
     val scheme = MaterialTheme.colorScheme
     val shape = MaterialTheme.shapes.small
-    val errorBorder = if (isError) Modifier.border(1.5.dp, scheme.error, shape) else Modifier
+    val container = when {
+        !isFilled -> Modifier
+        isError -> Modifier.background(scheme.surfaceVariant, shape).border(1.5.dp, scheme.error, shape)
+        else -> Modifier.background(scheme.surfaceVariant, shape)
+    }
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
@@ -50,8 +58,7 @@ internal fun FilledInput(
             Box(
                 contentAlignment = Alignment.CenterStart,
                 modifier = Modifier
-                    .background(scheme.surfaceVariant, shape)
-                    .then(errorBorder)
+                    .then(container)
                     .heightIn(min = 48.dp)
                     .padding(horizontal = 14.dp),
             ) {
