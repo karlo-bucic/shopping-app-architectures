@@ -6,7 +6,7 @@ import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
 private const val SELECT_SUMMARY = """
-    SELECT l.id, l.name, l.createdAt, l.groupId, g.name AS groupName,
+    SELECT l.id, l.name, l.createdAt, l.groupId, g.name AS groupName, g.colorIndex AS groupColorIndex,
            COUNT(i.id) AS itemCount,
            COALESCE(SUM(i.isBought), 0) AS boughtCount
     FROM shopping_list AS l

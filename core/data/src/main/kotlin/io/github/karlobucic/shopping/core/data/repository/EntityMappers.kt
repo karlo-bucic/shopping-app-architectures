@@ -8,7 +8,7 @@ import io.github.karlobucic.shopping.core.data.model.ShoppingItem
 import io.github.karlobucic.shopping.core.data.model.ShoppingList
 import io.github.karlobucic.shopping.core.data.model.ShoppingListSummary
 
-internal fun GroupEntity.toModel() = Group(id = id, name = name)
+internal fun GroupEntity.toModel() = Group(id = id, name = name, colorIndex = colorIndex)
 
 internal fun ShoppingItemEntity.toModel() = ShoppingItem(
     id = id,
@@ -16,6 +16,7 @@ internal fun ShoppingItemEntity.toModel() = ShoppingItem(
     name = name,
     quantity = quantity,
     isBought = isBought,
+    unit = unit,
 )
 
 internal fun ShoppingItem.toEntity() = ShoppingItemEntity(
@@ -24,11 +25,12 @@ internal fun ShoppingItem.toEntity() = ShoppingItemEntity(
     name = name,
     quantity = quantity,
     isBought = isBought,
+    unit = unit,
 )
 
 internal fun ShoppingListSummaryRow.toModel() = ShoppingListSummary(
     list = ShoppingList(id = id, name = name, groupId = groupId, createdAt = createdAt),
-    group = Group(id = groupId, name = groupName),
+    group = Group(id = groupId, name = groupName, colorIndex = groupColorIndex),
     itemCount = itemCount,
     boughtCount = boughtCount,
 )

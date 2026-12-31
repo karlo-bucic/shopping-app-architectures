@@ -5,7 +5,7 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [GroupEntity::class, ShoppingListEntity::class, ShoppingItemEntity::class],
-    version = 1,
+    version = 2,
 )
 internal abstract class ShoppingDatabase : RoomDatabase() {
     abstract fun groupDao(): GroupDao

@@ -1,6 +1,7 @@
 package io.github.karlobucic.shopping.core.testing
 
 import io.github.karlobucic.shopping.core.data.model.Group
+import io.github.karlobucic.shopping.core.data.model.ItemUnit
 import io.github.karlobucic.shopping.core.data.model.ShoppingItem
 import io.github.karlobucic.shopping.core.data.model.ShoppingList
 import io.github.karlobucic.shopping.core.data.model.ShoppingListSummary
@@ -48,9 +49,9 @@ class FakeShoppingRepository(
     override fun observeItems(listId: Long): Flow<List<ShoppingItem>> =
         state.map { current -> current.items.filter { it.listId == listId } }
 
-    override suspend fun addGroup(name: String): Long {
+    override suspend fun addGroup(name: String, colorIndex: Int): Long {
         val id = nextGroupId++
-        state.update { it.copy(groups = it.groups + Group(id = id, name = name)) }
+        state.update { it.copy(groups = it.groups + Group(id = id, name = name, colorIndex = colorIndex)) }
         return id
     }
 
@@ -71,10 +72,10 @@ class FakeShoppingRepository(
         }
     }
 
-    override suspend fun addItem(listId: Long, name: String, quantity: Int): Long {
+    override suspend fun addItem(listId: Long, name: String, quantity: Int, unit: ItemUnit): Long {
         require(state.value.lists.any { it.id == listId }) { "Unknown list $listId" }
         val id = nextItemId++
-        val item = ShoppingItem(id = id, listId = listId, name = name, quantity = quantity, isBought = false)
+        val item = ShoppingItem(id = id, listId = listId, name = name, quantity = quantity, isBought = false, unit = unit)
         state.update { it.copy(items = it.items + item) }
         return id
     }

@@ -5,6 +5,7 @@ import io.github.karlobucic.shopping.core.data.local.ShoppingDatabase
 import io.github.karlobucic.shopping.core.data.local.ShoppingItemEntity
 import io.github.karlobucic.shopping.core.data.local.ShoppingListEntity
 import io.github.karlobucic.shopping.core.data.model.Group
+import io.github.karlobucic.shopping.core.data.model.ItemUnit
 import io.github.karlobucic.shopping.core.data.model.ShoppingItem
 import io.github.karlobucic.shopping.core.data.model.ShoppingListSummary
 import kotlinx.coroutines.flow.Flow
@@ -31,8 +32,8 @@ internal class RoomShoppingRepository(
     override fun observeItems(listId: Long): Flow<List<ShoppingItem>> =
         itemDao.observeByList(listId).map { items -> items.map { it.toModel() } }
 
-    override suspend fun addGroup(name: String): Long =
-        groupDao.insert(GroupEntity(name = name))
+    override suspend fun addGroup(name: String, colorIndex: Int): Long =
+        groupDao.insert(GroupEntity(name = name, colorIndex = colorIndex))
 
     override suspend fun addList(name: String, groupId: Long): Long =
         listDao.insert(ShoppingListEntity(name = name, groupId = groupId, createdAt = clock()))
@@ -40,8 +41,8 @@ internal class RoomShoppingRepository(
     override suspend fun deleteList(listId: Long) =
         listDao.delete(listId)
 
-    override suspend fun addItem(listId: Long, name: String, quantity: Int): Long =
-        itemDao.insert(ShoppingItemEntity(listId = listId, name = name, quantity = quantity))
+    override suspend fun addItem(listId: Long, name: String, quantity: Int, unit: ItemUnit): Long =
+        itemDao.insert(ShoppingItemEntity(listId = listId, name = name, quantity = quantity, unit = unit))
 
     override suspend fun updateItem(item: ShoppingItem) =
         itemDao.update(item.toEntity())

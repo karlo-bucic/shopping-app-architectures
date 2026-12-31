@@ -2,8 +2,10 @@ package io.github.karlobucic.shopping.core.data.repository
 
 import android.content.Context
 import androidx.room.Room
+import io.github.karlobucic.shopping.core.data.local.MIGRATION_1_2
 import io.github.karlobucic.shopping.core.data.local.ShoppingDatabase
 import io.github.karlobucic.shopping.core.data.model.Group
+import io.github.karlobucic.shopping.core.data.model.ItemUnit
 import io.github.karlobucic.shopping.core.data.model.ShoppingItem
 import io.github.karlobucic.shopping.core.data.model.ShoppingListSummary
 import kotlinx.coroutines.flow.Flow
@@ -25,13 +27,13 @@ interface ShoppingRepository {
 
     fun observeItems(listId: Long): Flow<List<ShoppingItem>>
 
-    suspend fun addGroup(name: String): Long
+    suspend fun addGroup(name: String, colorIndex: Int = 0): Long
 
     suspend fun addList(name: String, groupId: Long): Long
 
     suspend fun deleteList(listId: Long)
 
-    suspend fun addItem(listId: Long, name: String, quantity: Int): Long
+    suspend fun addItem(listId: Long, name: String, quantity: Int, unit: ItemUnit = ItemUnit.PIECE): Long
 
     suspend fun updateItem(item: ShoppingItem)
 
@@ -44,7 +46,7 @@ interface ShoppingRepository {
                 context.applicationContext,
                 ShoppingDatabase::class.java,
                 "shopping.db",
-            ).build()
+            ).addMigrations(MIGRATION_1_2).build()
             return RoomShoppingRepository(database)
         }
     }

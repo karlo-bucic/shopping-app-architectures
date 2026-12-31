@@ -45,6 +45,7 @@ class ShoppingListDaoTest {
             createdAt = 100,
             groupId = groupId,
             groupName = "Hrana",
+            groupColorIndex = 0,
             itemCount = 3,
             boughtCount = 1,
         )

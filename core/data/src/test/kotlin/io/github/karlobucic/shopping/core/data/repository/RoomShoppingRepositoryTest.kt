@@ -3,6 +3,7 @@ package io.github.karlobucic.shopping.core.data.repository
 import io.github.karlobucic.shopping.core.data.local.ShoppingDatabase
 import io.github.karlobucic.shopping.core.data.local.inMemoryDatabase
 import io.github.karlobucic.shopping.core.data.model.Group
+import io.github.karlobucic.shopping.core.data.model.ItemUnit
 import io.github.karlobucic.shopping.core.data.model.ShoppingItem
 import io.github.karlobucic.shopping.core.data.model.ShoppingList
 import io.github.karlobucic.shopping.core.data.model.ShoppingListSummary
@@ -35,20 +36,20 @@ class RoomShoppingRepositoryTest {
 
     @Test
     fun `added group is observed as a model`() = runTest {
-        val id = repository.addGroup("Hrana")
+        val id = repository.addGroup("Hrana", colorIndex = 3)
 
-        assertEquals(listOf(Group(id = id, name = "Hrana")), repository.observeGroups().first())
+        assertEquals(listOf(Group(id = id, name = "Hrana", colorIndex = 3)), repository.observeGroups().first())
     }
 
     @Test
     fun `added list gets the current time and its group in the summary`() = runTest {
-        val groupId = repository.addGroup("Hrana")
+        val groupId = repository.addGroup("Hrana", colorIndex = 3)
         val listId = repository.addList("Tjedna kupovina", groupId)
         repository.addItem(listId, "Mlijeko", quantity = 2)
 
         val expected = ShoppingListSummary(
             list = ShoppingList(id = listId, name = "Tjedna kupovina", groupId = groupId, createdAt = NOW),
-            group = Group(id = groupId, name = "Hrana"),
+            group = Group(id = groupId, name = "Hrana", colorIndex = 3),
             itemCount = 1,
             boughtCount = 0,
         )
@@ -68,6 +69,19 @@ class RoomShoppingRepositoryTest {
 
         val updated = repository.observeItems(listId).first().single()
         assertEquals(added.copy(quantity = 10, isBought = true), updated)
+    }
+
+    @Test
+    fun `item keeps its unit`() = runTest {
+        val listId = repository.addList("Roštilj", repository.addGroup("Hrana"))
+        repository.addItem(listId, "Meso", quantity = 500, unit = ItemUnit.GRAM)
+
+        val added = repository.observeItems(listId).first().single()
+        assertEquals(ItemUnit.GRAM, added.unit)
+
+        repository.updateItem(added.copy(quantity = 1, unit = ItemUnit.KILOGRAM))
+
+        assertEquals(ItemUnit.KILOGRAM, repository.observeItems(listId).first().single().unit)
     }
 
     @Test
