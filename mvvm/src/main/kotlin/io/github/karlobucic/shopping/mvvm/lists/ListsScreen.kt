@@ -41,7 +41,6 @@ import io.github.karlobucic.shopping.mvvm.R
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import io.github.karlobucic.shopping.core.ui.R as UiR
 
 @Composable
 fun ListsScreen(

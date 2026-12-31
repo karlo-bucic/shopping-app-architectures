@@ -11,7 +11,7 @@ fair, side-by-side comparison of architectures built on the same data layer.
 | Module  | Architecture                      | Status  |
 |---------|-----------------------------------|---------|
 | `mvvm`  | MVVM                              | Done    |
-| `mvp`   | MVP                               | Planned |
+| `mvp`   | MVP                               | Done    |
 | `mvi`   | MVI                               | Planned |
 | `clean` | MVVM + Clean Architecture         | Planned |
 
