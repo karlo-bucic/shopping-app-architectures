@@ -1,5 +1,6 @@
 package io.github.karlobucic.shopping.mvvm.detail
 
+import io.github.karlobucic.shopping.core.data.model.ItemUnit
 import io.github.karlobucic.shopping.core.data.model.ShoppingItem
 import io.github.karlobucic.shopping.core.testing.FakeShoppingRepository
 import io.github.karlobucic.shopping.core.testing.MainDispatcherRule
@@ -82,16 +83,79 @@ class ListDetailViewModelNewItemTest {
     }
 
     @Test
-    fun `quantity cannot go below one`() = runViewModelTest {
-        viewModel.changeNewItemQuantity(2)
+    fun `stepper moves by one and stops at one`() = runViewModelTest {
+        viewModel.increaseNewItemQuantity()
         assertEquals(2, viewModel.newItem.value.quantity)
 
-        viewModel.changeNewItemQuantity(0)
+        repeat(3) { viewModel.decreaseNewItemQuantity() }
         assertEquals(1, viewModel.newItem.value.quantity)
     }
 
-    private fun addItem(name: String, quantity: Int) {
+    @Test
+    fun `stepper moves grams to the next round quantity`() = runViewModelTest {
+        viewModel.changeNewItemUnit(ItemUnit.GRAM)
+        assertEquals(100, viewModel.newItem.value.quantity)
+
+        viewModel.changeNewItemQuantity(250)
+        viewModel.increaseNewItemQuantity()
+        assertEquals(300, viewModel.newItem.value.quantity)
+
+        viewModel.changeNewItemQuantity(250)
+        viewModel.decreaseNewItemQuantity()
+        assertEquals(200, viewModel.newItem.value.quantity)
+    }
+
+    @Test
+    fun `small quantity stays when there is nothing to take away`() = runViewModelTest {
+        viewModel.changeNewItemUnit(ItemUnit.GRAM)
+        viewModel.changeNewItemQuantity(50)
+
+        viewModel.decreaseNewItemQuantity()
+
+        assertEquals(50, viewModel.newItem.value.quantity)
+    }
+
+    @Test
+    fun `empty and zero quantity fall back to the default`() = runViewModelTest {
+        addItem("Šunka", quantity = null, unit = ItemUnit.GRAM)
+        addItem("Kruh", quantity = 0)
+
+        assertEquals(listOf("Šunka" to 100, "Kruh" to 1), savedItems().map { it.name to it.quantity })
+    }
+
+    @Test
+    fun `clicking the selected unit keeps the quantity`() = runViewModelTest {
+        viewModel.changeNewItemQuantity(6)
+        viewModel.changeNewItemUnit(ItemUnit.PIECE)
+
+        assertEquals(6, viewModel.newItem.value.quantity)
+    }
+
+    @Test
+    fun `different units of weight are summed in the smaller one`() = runViewModelTest {
+        addItem("Meso", quantity = 1, unit = ItemUnit.KILOGRAM)
+        addItem("meso", quantity = 500, unit = ItemUnit.GRAM)
+        assertEquals(listOf(1_500 to ItemUnit.GRAM), savedItems().map { it.quantity to it.unit })
+
+        addItem("Meso", quantity = 2, unit = ItemUnit.KILOGRAM)
+        assertEquals(listOf(3_500 to ItemUnit.GRAM), savedItems().map { it.quantity to it.unit })
+    }
+
+    @Test
+    fun `pieces and grams of the same item stay apart`() = runViewModelTest {
+        addItem("Meso", quantity = 2)
+        addItem("Meso", quantity = 500, unit = ItemUnit.GRAM)
+        addItem("Meso", quantity = 1)
+
+        assertEquals(
+            listOf(3 to ItemUnit.PIECE, 500 to ItemUnit.GRAM),
+            savedItems().map { it.quantity to it.unit },
+        )
+    }
+
+    private fun addItem(name: String, quantity: Int?, unit: ItemUnit = ItemUnit.PIECE) {
         viewModel.changeNewItemName(name)
+        viewModel.changeNewItemUnit(unit)
         viewModel.changeNewItemQuantity(quantity)
         viewModel.addNewItem()
     }

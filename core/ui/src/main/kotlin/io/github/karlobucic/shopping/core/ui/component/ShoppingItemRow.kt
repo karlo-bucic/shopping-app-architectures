@@ -30,6 +30,7 @@ import io.github.karlobucic.shopping.core.ui.theme.GroupColors
 fun ShoppingItemRow(
     name: String,
     quantity: Int,
+    unit: String,
     isBought: Boolean,
     colors: GroupColors,
     onToggle: () -> Unit,
@@ -53,7 +54,7 @@ fun ShoppingItemRow(
             modifier = Modifier.weight(1f),
         )
         Text(
-            text = stringResource(R.string.item_quantity, quantity),
+            text = stringResource(R.string.item_quantity, quantity, unit),
             style = MaterialTheme.typography.labelMedium,
             color = scheme.onSurfaceVariant,
             modifier = Modifier

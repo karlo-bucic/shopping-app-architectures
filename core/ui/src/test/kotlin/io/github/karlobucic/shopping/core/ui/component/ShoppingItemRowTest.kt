@@ -27,7 +27,7 @@ class ShoppingItemRowTest {
         showRow(isBought = false)
 
         composeRule.onNodeWithText("Mlijeko").assertIsOff()
-        composeRule.onNodeWithText("×2").assertIsDisplayed()
+        composeRule.onNodeWithText("2 l").assertIsDisplayed()
     }
 
     @Test
@@ -52,6 +52,7 @@ class ShoppingItemRowTest {
                 ShoppingItemRow(
                     name = "Mlijeko",
                     quantity = 2,
+                    unit = "l",
                     isBought = isBought,
                     colors = groupColors(1),
                     onToggle = { toggles++ },
