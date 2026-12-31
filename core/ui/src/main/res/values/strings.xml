@@ -45,6 +45,9 @@
     <string name="save_list">Spremi listu</string>
     <string name="delete_list_title">Obrisati listu?</string>
     <string name="delete_list_message">Lista „%1$s” i sve njezine stavke trajno će se obrisati.</string>
+    <string name="delete_group">Obriši grupu</string>
+    <string name="delete_group_title">Obrisati grupu?</string>
+    <string name="delete_group_message">Grupa „%1$s” i sve liste u njoj (%2$d) trajno će se obrisati.</string>
     <string name="cancel">Odustani</string>
     <string name="delete">Obriši</string>
 </resources>

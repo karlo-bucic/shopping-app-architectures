@@ -1,6 +1,7 @@
 package io.github.karlobucic.shopping.core.ui.component
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -10,9 +11,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -23,12 +26,13 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.karlobucic.shopping.core.ui.R
 import io.github.karlobucic.shopping.core.ui.theme.GroupColors
 
+/** Chip of one group. With [onLongClick] a long press asks to delete the group. */
 @Composable
 fun GroupChip(
     name: String,
@@ -36,6 +40,7 @@ fun GroupChip(
     colors: GroupColors,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onLongClick: (() -> Unit)? = null,
 ) {
     Chip(
         label = name,
@@ -45,6 +50,7 @@ fun GroupChip(
         contentColor = colors.content,
         onClick = onClick,
         modifier = modifier,
+        onLongClick = onLongClick,
     )
 }
 
@@ -96,14 +102,22 @@ private fun Chip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     dashedBorderColor: Color? = null,
+    onLongClick: (() -> Unit)? = null,
 ) {
     Surface(
-        selected = selected,
-        onClick = onClick,
         shape = CircleShape,
         color = containerColor,
         contentColor = contentColor,
-        modifier = modifier.semantics { role = Role.RadioButton },
+        modifier = modifier
+            .minimumInteractiveComponentSize()
+            .clip(CircleShape)
+            .combinedClickable(
+                role = Role.RadioButton,
+                onLongClickLabel = stringResource(R.string.delete_group).takeIf { onLongClick != null },
+                onLongClick = onLongClick,
+                onClick = onClick,
+            )
+            .semantics { this.selected = selected },
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

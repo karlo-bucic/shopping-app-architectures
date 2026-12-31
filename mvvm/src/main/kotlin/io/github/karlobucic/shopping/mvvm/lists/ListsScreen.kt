@@ -25,6 +25,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.karlobucic.shopping.core.data.model.Group
 import io.github.karlobucic.shopping.core.ui.component.AllGroupsChip
+import io.github.karlobucic.shopping.core.ui.component.DeleteGroupDialog
+import io.github.karlobucic.shopping.core.ui.component.DeleteListDialog
 import io.github.karlobucic.shopping.core.ui.component.GroupChip
 import io.github.karlobucic.shopping.core.ui.component.GroupHeader
 import io.github.karlobucic.shopping.core.ui.component.GroupOption
@@ -33,6 +35,7 @@ import io.github.karlobucic.shopping.core.ui.component.NewListForm
 import io.github.karlobucic.shopping.core.ui.component.NewListSheet
 import io.github.karlobucic.shopping.core.ui.component.NoListsMessage
 import io.github.karlobucic.shopping.core.ui.component.ShoppingListCard
+import io.github.karlobucic.shopping.core.ui.component.SwipeToDelete
 import io.github.karlobucic.shopping.core.ui.theme.groupColors
 import io.github.karlobucic.shopping.mvvm.R
 import java.time.LocalDate
@@ -47,13 +50,19 @@ fun ListsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val newList by viewModel.newList.collectAsStateWithLifecycle()
+    val deleteRequest by viewModel.deleteRequest.collectAsStateWithLifecycle()
 
     ListsContent(
         uiState = uiState,
         onGroupSelect = viewModel::selectGroup,
         onListClick = onListClick,
         onNewListClick = viewModel::openNewList,
+        onListDelete = viewModel::askToDeleteList,
+        onGroupDelete = viewModel::askToDeleteGroup,
     )
+    deleteRequest?.let { request ->
+        DeleteRequestDialog(request, onConfirm = viewModel::confirmDelete, onDismiss = viewModel::cancelDelete)
+    }
     newList?.let { form ->
         NewListSheet(onDismiss = viewModel::closeNewList) {
             NewListForm(
@@ -77,11 +86,25 @@ fun ListsScreen(
 }
 
 @Composable
+private fun DeleteRequestDialog(
+    request: DeleteRequest,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    when (request) {
+        is DeleteRequest.OfList -> DeleteListDialog(request.name, onConfirm, onDismiss)
+        is DeleteRequest.OfGroup -> DeleteGroupDialog(request.name, request.listCount, onConfirm, onDismiss)
+    }
+}
+
+@Composable
 private fun ListsContent(
     uiState: ListsUiState,
     onGroupSelect: (Long?) -> Unit,
     onListClick: (Long) -> Unit,
     onNewListClick: () -> Unit,
+    onListDelete: (ListItem) -> Unit,
+    onGroupDelete: (Group) -> Unit,
 ) {
     Scaffold(
         floatingActionButton = { NewListButton(onClick = onNewListClick) },
@@ -93,7 +116,7 @@ private fun ListsContent(
         ) {
             item { ListsTitle(Modifier.padding(horizontal = ScreenPadding)) }
             if (uiState.groups.isNotEmpty()) {
-                item { GroupFilter(uiState.groups, uiState.selectedGroupId, onGroupSelect) }
+                item { GroupFilter(uiState.groups, uiState.selectedGroupId, onGroupSelect, onGroupDelete) }
             }
             if (uiState.isEmpty) {
                 item { NoListsMessage() }
@@ -104,24 +127,28 @@ private fun ListsContent(
                     GroupHeader(
                         name = section.group.name,
                         colors = colors,
-                        modifier = Modifier
-                            .animateItem()
-                            .padding(horizontal = ScreenPadding)
-                            .padding(top = 8.dp),
-                    )
-                }
-                items(section.lists, key = { it.id }) { list ->
-                    ShoppingListCard(
-                        name = list.name,
-                        boughtCount = list.boughtCount,
-                        itemCount = list.itemCount,
-                        isCompleted = list.isCompleted,
-                        colors = colors,
-                        onClick = { onListClick(list.id) },
+                        onLongClick = { onGroupDelete(section.group) },
                         modifier = Modifier
                             .animateItem()
                             .padding(horizontal = ScreenPadding),
                     )
+                }
+                items(section.lists, key = { it.id }) { list ->
+                    SwipeToDelete(
+                        onDelete = { onListDelete(list) },
+                        modifier = Modifier
+                            .animateItem()
+                            .padding(horizontal = ScreenPadding),
+                    ) {
+                        ShoppingListCard(
+                            name = list.name,
+                            boughtCount = list.boughtCount,
+                            itemCount = list.itemCount,
+                            isCompleted = list.isCompleted,
+                            colors = colors,
+                            onClick = { onListClick(list.id) },
+                        )
+                    }
                 }
             }
         }
@@ -150,6 +177,7 @@ private fun GroupFilter(
     groups: List<Group>,
     selectedGroupId: Long?,
     onGroupSelect: (Long?) -> Unit,
+    onGroupDelete: (Group) -> Unit,
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -164,6 +192,7 @@ private fun GroupFilter(
                 selected = group.id == selectedGroupId,
                 colors = groupColors(group.colorIndex),
                 onClick = { onGroupSelect(group.id) },
+                onLongClick = { onGroupDelete(group) },
             )
         }
     }

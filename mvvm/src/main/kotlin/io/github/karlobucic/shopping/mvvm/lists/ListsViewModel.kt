@@ -30,6 +30,11 @@ class ListsViewModel(
     /** The form for a new list, or null while it is closed. */
     val newList: StateFlow<NewListUiState?> = _newList.asStateFlow()
 
+    private val _deleteRequest = MutableStateFlow<DeleteRequest?>(null)
+
+    /** The list or group the user is asked about, or null when there is nothing to confirm. */
+    val deleteRequest: StateFlow<DeleteRequest?> = _deleteRequest.asStateFlow()
+
     /** Shows only the lists of one group, or all lists when [groupId] is null. */
     fun selectGroup(groupId: Long?) {
         selectedGroupId.value = groupId
@@ -87,6 +92,32 @@ class ListsViewModel(
             repository.addList(form.name.trim(), groupId)
             // Otherwise the filter would hide the list that was just added.
             if (selectedGroupId.value != groupId) selectedGroupId.value = null
+        }
+    }
+
+    fun askToDeleteList(list: ListItem) {
+        _deleteRequest.value = DeleteRequest.OfList(list.id, list.name)
+    }
+
+    fun askToDeleteGroup(group: Group) {
+        viewModelScope.launch {
+            val listCount = repository.observeListSummaries().first().count { it.group.id == group.id }
+            _deleteRequest.value = DeleteRequest.OfGroup(group.id, group.name, listCount)
+        }
+    }
+
+    fun cancelDelete() {
+        _deleteRequest.value = null
+    }
+
+    fun confirmDelete() {
+        val request = _deleteRequest.value ?: return
+        _deleteRequest.value = null
+        viewModelScope.launch {
+            when (request) {
+                is DeleteRequest.OfList -> repository.deleteList(request.id)
+                is DeleteRequest.OfGroup -> repository.deleteGroup(request.id)
+            }
         }
     }
 
