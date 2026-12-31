@@ -6,6 +6,8 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import io.github.karlobucic.shopping.core.ui.theme.GROUP_COLOR_COUNT
 import io.github.karlobucic.shopping.core.ui.theme.ShoppingTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -20,6 +22,7 @@ class NewListFormTest {
     val composeRule = createComposeRule()
 
     private val clickedGroups = mutableListOf<Long>()
+    private val clickedColors = mutableListOf<Int>()
     private var saves = 0
 
     @Test
@@ -47,6 +50,23 @@ class NewListFormTest {
     }
 
     @Test
+    fun `new group shows its color and reports another one`() {
+        showForm(isNewGroup = true)
+
+        composeRule.onNodeWithContentDescription("Lavanda").assertIsSelected()
+        composeRule.onNodeWithContentDescription("Kamen").performScrollTo().performClick()
+
+        assertEquals(listOf(GROUP_COLOR_COUNT - 1), clickedColors)
+    }
+
+    @Test
+    fun `colors are hidden until a new group is added`() {
+        showForm()
+
+        composeRule.onNodeWithContentDescription("Lavanda").assertDoesNotExist()
+    }
+
+    @Test
     fun `clicks on a group and on save are reported`() {
         showForm()
 
@@ -62,14 +82,16 @@ class NewListFormTest {
             ShoppingTheme {
                 NewListForm(
                     name = "Rođendan",
-                    groups = listOf(GroupOption(1, "Hrana"), GroupOption(2, "Alati")),
+                    groups = listOf(GroupOption(1, "Hrana", colorIndex = 0), GroupOption(2, "Alati", colorIndex = 1)),
                     selectedGroupId = selectedGroupId,
                     isNewGroup = isNewGroup,
                     newGroupName = "",
+                    newGroupColorIndex = 1,
                     onNameChange = {},
                     onGroupClick = { clickedGroups += it },
                     onNewGroupClick = {},
                     onNewGroupNameChange = {},
+                    onNewGroupColorClick = { clickedColors += it },
                     onSave = { saves++ },
                 )
             }

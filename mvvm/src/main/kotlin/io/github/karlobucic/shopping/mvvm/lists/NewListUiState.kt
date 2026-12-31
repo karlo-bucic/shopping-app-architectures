@@ -7,4 +7,5 @@ data class NewListUiState(
     val isNewGroup: Boolean = false,
     val newGroupName: String = "",
     val isNewGroupNameError: Boolean = false,
+    val newGroupColorIndex: Int = 0,
 )

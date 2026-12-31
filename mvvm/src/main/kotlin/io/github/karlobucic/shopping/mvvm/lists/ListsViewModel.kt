@@ -2,6 +2,7 @@ package io.github.karlobucic.shopping.mvvm.lists
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.karlobucic.shopping.core.data.model.Group
 import io.github.karlobucic.shopping.core.data.model.ShoppingListSummary
 import io.github.karlobucic.shopping.core.data.repository.ShoppingRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,6 +37,10 @@ class ListsViewModel(
 
     fun openNewList() {
         _newList.value = NewListUiState()
+        viewModelScope.launch {
+            val colorIndex = firstFreeColor()
+            _newList.update { it?.copy(newGroupColorIndex = colorIndex) }
+        }
     }
 
     fun closeNewList() {
@@ -61,6 +66,10 @@ class ListsViewModel(
         _newList.update { it?.copy(newGroupName = name, isNewGroupNameError = false) }
     }
 
+    fun changeNewGroupColor(colorIndex: Int) {
+        _newList.update { it?.copy(newGroupColorIndex = colorIndex) }
+    }
+
     fun saveNewList() {
         val form = _newList.value ?: return
         val isNameError = form.name.isBlank()
@@ -72,8 +81,8 @@ class ListsViewModel(
         closeNewList()
         viewModelScope.launch {
             val groupId = when {
-                form.isNewGroup -> findOrAddGroup(form.newGroupName.trim())
-                else -> form.selectedGroupId ?: findOrAddGroup(DEFAULT_GROUP_NAME)
+                form.isNewGroup -> findOrAddGroup(form.newGroupName.trim(), form.newGroupColorIndex)
+                else -> form.selectedGroupId ?: findOrAddGroup(DEFAULT_GROUP_NAME, firstFreeColor())
             }
             repository.addList(form.name.trim(), groupId)
             // Otherwise the filter would hide the list that was just added.
@@ -81,9 +90,20 @@ class ListsViewModel(
         }
     }
 
-    private suspend fun findOrAddGroup(name: String): Long =
-        repository.observeGroups().first().find { it.name.equals(name, ignoreCase = true) }?.id
-            ?: repository.addGroup(name)
+    /** A group that is already on the screen keeps its colour, because the user did not ask to change it. */
+    private suspend fun findOrAddGroup(name: String, colorIndex: Int): Long {
+        val existing = repository.observeGroups().first().find { it.name.equals(name, ignoreCase = true) }
+            ?: return repository.addGroup(name, colorIndex)
+        if (existing !in shownGroups()) repository.updateGroup(existing.copy(colorIndex = colorIndex))
+        return existing.id
+    }
+
+    private suspend fun firstFreeColor(): Int {
+        val usedColors = shownGroups().map { it.colorIndex }
+        return generateSequence(0) { it + 1 }.first { it !in usedColors }
+    }
+
+    private suspend fun shownGroups(): List<Group> = repository.observeListSummaries().first().map { it.group }.distinct()
 
     private fun createUiState(summaries: List<ShoppingListSummary>, selectedGroupId: Long?): ListsUiState {
         val groups = summaries.map { it.group }.distinct()

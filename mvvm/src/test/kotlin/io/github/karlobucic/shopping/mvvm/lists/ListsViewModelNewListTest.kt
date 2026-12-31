@@ -72,6 +72,47 @@ class ListsViewModelNewListTest {
     }
 
     @Test
+    fun `new group is saved with the chosen color`() = runTest {
+        viewModel.changeNewListName("Bauhaus")
+        viewModel.toggleNewGroup()
+        viewModel.changeNewGroupName("Alati")
+        viewModel.changeNewGroupColor(6)
+        viewModel.saveNewList()
+
+        assertEquals(6, savedColor("Alati"))
+    }
+
+    @Test
+    fun `new group starts with the first color that no shown group has`() = runTest {
+        repository.addList("Roštilj", repository.addGroup("Hrana", colorIndex = 0))
+        repository.addList("Bauhaus", repository.addGroup("Alati", colorIndex = 2))
+        repository.addGroup("Dom", colorIndex = 1)
+
+        viewModel.openNewList()
+
+        assertEquals(1, viewModel.newList.value?.newGroupColorIndex)
+    }
+
+    @Test
+    fun `shown group keeps its color when it is picked by name`() = runTest {
+        repository.addList("Roštilj", repository.addGroup("Hrana", colorIndex = 3))
+
+        addListToNewGroup("Hrana", colorIndex = 6)
+
+        assertEquals(3, savedColor("Hrana"))
+    }
+
+    @Test
+    fun `group without lists takes the new color when it is used again`() = runTest {
+        repository.addGroup("Hrana", colorIndex = 3)
+
+        addListToNewGroup("Hrana", colorIndex = 6)
+
+        assertEquals(6, savedColor("Hrana"))
+        assertEquals(listOf("Hrana"), groupNames())
+    }
+
+    @Test
     fun `new group with an existing name reuses that group`() = runTest {
         repository.addGroup("Hrana")
 
@@ -168,6 +209,17 @@ class ListsViewModelNewListTest {
 
     private suspend fun savedLists(): List<Pair<String, String>> =
         repository.observeListSummaries().first().map { it.group.name to it.list.name }
+
+    private fun addListToNewGroup(groupName: String, colorIndex: Int) {
+        viewModel.changeNewListName("Tjedna kupovina")
+        viewModel.toggleNewGroup()
+        viewModel.changeNewGroupName(groupName)
+        viewModel.changeNewGroupColor(colorIndex)
+        viewModel.saveNewList()
+    }
+
+    private suspend fun savedColor(groupName: String): Int =
+        repository.observeGroups().first().single { it.name == groupName }.colorIndex
 
     private suspend fun groupNames(): List<String> = repository.observeGroups().first().map { it.name }
 }

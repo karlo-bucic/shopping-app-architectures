@@ -99,7 +99,7 @@ private fun ListDetailContent(
     modifier: Modifier = Modifier,
     addItemField: @Composable () -> Unit,
 ) {
-    val colors = groupColors(group.id)
+    val colors = groupColors(group.colorIndex)
     val background = MaterialTheme.colorScheme.background
     LazyColumn(
         contentPadding = PaddingValues(start = ScreenPadding, end = ScreenPadding, bottom = 24.dp),

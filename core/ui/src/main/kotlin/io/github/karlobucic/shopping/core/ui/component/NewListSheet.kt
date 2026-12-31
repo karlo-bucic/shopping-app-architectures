@@ -26,6 +26,7 @@ import io.github.karlobucic.shopping.core.ui.theme.groupColors
 data class GroupOption(
     val id: Long,
     val name: String,
+    val colorIndex: Int,
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -50,10 +51,12 @@ fun NewListForm(
     selectedGroupId: Long?,
     isNewGroup: Boolean,
     newGroupName: String,
+    newGroupColorIndex: Int,
     onNameChange: (String) -> Unit,
     onGroupClick: (Long) -> Unit,
     onNewGroupClick: () -> Unit,
     onNewGroupNameChange: (String) -> Unit,
+    onNewGroupColorClick: (Int) -> Unit,
     onSave: () -> Unit,
     modifier: Modifier = Modifier,
     isNameError: Boolean = false,
@@ -82,7 +85,7 @@ fun NewListForm(
                 GroupChip(
                     name = group.name,
                     selected = group.id == selectedGroupId,
-                    colors = groupColors(group.id),
+                    colors = groupColors(group.colorIndex),
                     onClick = { onGroupClick(group.id) },
                 )
             }
@@ -98,6 +101,8 @@ fun NewListForm(
                 onDone = onSave,
                 modifier = Modifier.fillMaxWidth(),
             )
+            FieldLabel(stringResource(R.string.group_color))
+            GroupColorPicker(selectedIndex = newGroupColorIndex, onColorClick = onNewGroupColorClick)
         } else if (selectedGroupId == null) {
             Text(
                 text = stringResource(R.string.default_group_hint),

@@ -58,14 +58,16 @@ fun ListsScreen(
         NewListSheet(onDismiss = viewModel::closeNewList) {
             NewListForm(
                 name = form.name,
-                groups = uiState.groups.map { GroupOption(it.id, it.name) },
+                groups = uiState.groups.map { GroupOption(it.id, it.name, it.colorIndex) },
                 selectedGroupId = form.selectedGroupId,
                 isNewGroup = form.isNewGroup,
                 newGroupName = form.newGroupName,
+                newGroupColorIndex = form.newGroupColorIndex,
                 onNameChange = viewModel::changeNewListName,
                 onGroupClick = viewModel::toggleNewListGroup,
                 onNewGroupClick = viewModel::toggleNewGroup,
                 onNewGroupNameChange = viewModel::changeNewGroupName,
+                onNewGroupColorClick = viewModel::changeNewGroupColor,
                 onSave = viewModel::saveNewList,
                 isNameError = form.isNameError,
                 isNewGroupNameError = form.isNewGroupNameError,
@@ -97,7 +99,7 @@ private fun ListsContent(
                 item { NoListsMessage() }
             }
             uiState.sections.forEach { section ->
-                val colors = groupColors(section.group.id)
+                val colors = groupColors(section.group.colorIndex)
                 item(key = "group-${section.group.id}") {
                     GroupHeader(
                         name = section.group.name,
@@ -160,7 +162,7 @@ private fun GroupFilter(
             GroupChip(
                 name = group.name,
                 selected = group.id == selectedGroupId,
-                colors = groupColors(group.id),
+                colors = groupColors(group.colorIndex),
                 onClick = { onGroupSelect(group.id) },
             )
         }
