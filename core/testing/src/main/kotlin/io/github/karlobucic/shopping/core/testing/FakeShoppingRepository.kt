@@ -55,6 +55,23 @@ class FakeShoppingRepository(
         return id
     }
 
+    override suspend fun updateGroup(group: Group) {
+        state.update { current ->
+            current.copy(groups = current.groups.map { if (it.id == group.id) group else it })
+        }
+    }
+
+    override suspend fun deleteGroup(groupId: Long) {
+        state.update { current ->
+            val listIds = current.lists.filter { it.groupId == groupId }.map { it.id }
+            current.copy(
+                groups = current.groups.filterNot { it.id == groupId },
+                lists = current.lists.filterNot { it.id in listIds },
+                items = current.items.filterNot { it.listId in listIds },
+            )
+        }
+    }
+
     override suspend fun addList(name: String, groupId: Long): Long {
         require(state.value.groups.any { it.id == groupId }) { "Unknown group $groupId" }
         val id = nextListId++

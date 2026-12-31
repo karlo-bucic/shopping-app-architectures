@@ -29,6 +29,11 @@ interface ShoppingRepository {
 
     suspend fun addGroup(name: String, colorIndex: Int = 0): Long
 
+    suspend fun updateGroup(group: Group)
+
+    /** Deletes the group together with its lists and their items. */
+    suspend fun deleteGroup(groupId: Long)
+
     suspend fun addList(name: String, groupId: Long): Long
 
     suspend fun deleteList(listId: Long)

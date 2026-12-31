@@ -10,6 +10,8 @@ import io.github.karlobucic.shopping.core.data.model.ShoppingListSummary
 
 internal fun GroupEntity.toModel() = Group(id = id, name = name, colorIndex = colorIndex)
 
+internal fun Group.toEntity() = GroupEntity(id = id, name = name, colorIndex = colorIndex)
+
 internal fun ShoppingItemEntity.toModel() = ShoppingItem(
     id = id,
     listId = listId,

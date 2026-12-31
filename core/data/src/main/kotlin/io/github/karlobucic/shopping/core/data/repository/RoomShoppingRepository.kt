@@ -35,6 +35,12 @@ internal class RoomShoppingRepository(
     override suspend fun addGroup(name: String, colorIndex: Int): Long =
         groupDao.insert(GroupEntity(name = name, colorIndex = colorIndex))
 
+    override suspend fun updateGroup(group: Group) =
+        groupDao.update(group.toEntity())
+
+    override suspend fun deleteGroup(groupId: Long) =
+        groupDao.deleteWithLists(groupId)
+
     override suspend fun addList(name: String, groupId: Long): Long =
         listDao.insert(ShoppingListEntity(name = name, groupId = groupId, createdAt = clock()))
 

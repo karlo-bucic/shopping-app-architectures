@@ -108,6 +108,32 @@ class RoomShoppingRepositoryTest {
         assertEquals(emptyList<ShoppingItem>(), repository.observeItems(listId).first())
     }
 
+    @Test
+    fun `deleteGroup removes only its own lists and items`() = runTest {
+        val food = repository.addGroup("Hrana")
+        val groceries = repository.addList("Tjedna kupovina", food)
+        repository.addItem(groceries, "Mlijeko", quantity = 1)
+        val hardware = repository.addList("Bauhaus", repository.addGroup("Alati"))
+        repository.addItem(hardware, "Vijci", quantity = 20)
+
+        repository.deleteGroup(food)
+
+        assertEquals(listOf("Alati"), repository.observeGroups().first().map { it.name })
+        assertEquals(listOf("Bauhaus"), repository.observeListSummaries().first().map { it.list.name })
+        assertEquals(emptyList<Any>(), repository.observeItems(groceries).first())
+        assertEquals(1, repository.observeItems(hardware).first().size)
+    }
+
+    @Test
+    fun `updateGroup changes the color`() = runTest {
+        repository.addGroup("Hrana", colorIndex = 1)
+        val group = repository.observeGroups().first().single()
+
+        repository.updateGroup(group.copy(colorIndex = 4))
+
+        assertEquals(listOf(group.copy(colorIndex = 4)), repository.observeGroups().first())
+    }
+
     private companion object {
         const val NOW = 1_765_000_000_000L
     }
