@@ -23,8 +23,11 @@ items they have bought. Prices are not tracked.
 
 - **My lists**: lists under their group headers, progress per list (3/8),
   a check mark on completed lists, a group filter and a button for a new list.
+  A new group gets one of 14 colors. Swiping a list to the right deletes it,
+  and a long press on a group deletes the group with all its lists.
 - **List detail**: items with a checkbox and quantity, bought items struck
   through at the bottom, quick add field, "Delete list" and "Delete bought".
+  Quantities can be in pieces, packs or units of weight and volume.
 
 ## Tech stack
 

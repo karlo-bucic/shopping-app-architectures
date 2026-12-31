@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.karlobucic.shopping.core.data.model.Group
+import io.github.karlobucic.shopping.core.data.model.ItemUnit
 import io.github.karlobucic.shopping.core.data.model.ShoppingItem
 import io.github.karlobucic.shopping.core.ui.component.AddItemField
 import io.github.karlobucic.shopping.core.ui.component.BoughtItemsLabel
@@ -74,8 +75,14 @@ fun ListDetailScreen(
                 AddItemField(
                     name = newItem.name,
                     quantity = newItem.quantity,
+                    defaultQuantity = newItem.defaultQuantity,
+                    units = ItemUnit.entries.map { it.symbol },
+                    selectedUnitIndex = newItem.unit.ordinal,
                     onNameChange = viewModel::changeNewItemName,
                     onQuantityChange = viewModel::changeNewItemQuantity,
+                    onDecrease = viewModel::decreaseNewItemQuantity,
+                    onIncrease = viewModel::increaseNewItemQuantity,
+                    onUnitClick = { viewModel.changeNewItemUnit(ItemUnit.entries[it]) },
                     onAdd = viewModel::addNewItem,
                     isNameError = newItem.isNameError,
                 )
@@ -99,7 +106,7 @@ private fun ListDetailContent(
     modifier: Modifier = Modifier,
     addItemField: @Composable () -> Unit,
 ) {
-    val colors = groupColors(group.id)
+    val colors = groupColors(group.colorIndex)
     val background = MaterialTheme.colorScheme.background
     LazyColumn(
         contentPadding = PaddingValues(start = ScreenPadding, end = ScreenPadding, bottom = 24.dp),
@@ -150,6 +157,7 @@ private fun LazyListScope.shoppingItems(
         ShoppingItemRow(
             name = item.name,
             quantity = item.quantity,
+            unit = item.unit.symbol,
             isBought = item.isBought,
             colors = colors,
             onToggle = { onToggle(item) },

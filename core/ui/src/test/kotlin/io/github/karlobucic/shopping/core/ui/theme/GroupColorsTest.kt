@@ -6,14 +6,14 @@ import org.junit.Test
 class GroupColorsTest {
 
     @Test
-    fun `first five groups get different colors`() {
-        val colors = (1L..5L).map { groupColors(it) }
+    fun `every position of the palette has its own color`() {
+        val colors = List(GROUP_COLOR_COUNT) { groupColors(it) }
 
-        assertEquals(5, colors.toSet().size)
+        assertEquals(GROUP_COLOR_COUNT, colors.toSet().size)
     }
 
     @Test
     fun `colors repeat after the palette runs out`() {
-        assertEquals(groupColors(1), groupColors(6))
+        assertEquals(groupColors(0), groupColors(GROUP_COLOR_COUNT))
     }
 }

@@ -53,7 +53,98 @@ private val Honey = GroupColors(
     contentVariant = Color(0xFF854F0B),
 )
 
-private val Palette = listOf(Mint, Lavender, Peach, Rose, Honey)
+private val Sky = GroupColors(
+    container = Color(0xFFE1F3FE),
+    track = Color(0xFF9DDAFE),
+    accent = Color(0xFF0391C9),
+    content = Color(0xFF01435F),
+    contentVariant = Color(0xFF02628A),
+)
 
-/** Picks a colour from the group id, so a group keeps its colour without storing it. */
-fun groupColors(groupId: Long): GroupColors = Palette[(groupId - 1).mod(Palette.size)]
+private val Lime = GroupColors(
+    container = Color(0xFFECF4E0),
+    track = Color(0xFFCAE2A1),
+    accent = Color(0xFF72941D),
+    content = Color(0xFF324501),
+    contentVariant = Color(0xFF4C6507),
+)
+
+private val Lilac = GroupColors(
+    container = Color(0xFFF7EBFE),
+    track = Color(0xFFE5C0FC),
+    accent = Color(0xFFA369C5),
+    content = Color(0xFF4D2D5F),
+    contentVariant = Color(0xFF704589),
+)
+
+private val Aqua = GroupColors(
+    container = Color(0xFFDCF6F8),
+    track = Color(0xFF85E3E8),
+    accent = Color(0xFF03999F),
+    content = Color(0xFF034649),
+    contentVariant = Color(0xFF04686C),
+)
+
+private val Lemon = GroupColors(
+    container = Color(0xFFF4F1DC),
+    track = Color(0xFFE5D994),
+    accent = Color(0xFF988708),
+    content = Color(0xFF463D01),
+    contentVariant = Color(0xFF685B02),
+)
+
+private val Orchid = GroupColors(
+    container = Color(0xFFFDE9F8),
+    track = Color(0xFFF7BBE9),
+    accent = Color(0xFFBA61A8),
+    content = Color(0xFF592850),
+    contentVariant = Color(0xFF813F74),
+)
+
+private val Cornflower = GroupColors(
+    container = Color(0xFFE9F1FE),
+    track = Color(0xFFB9D2FF),
+    accent = Color(0xFF5483DD),
+    content = Color(0xFF223B6C),
+    contentVariant = Color(0xFF36589B),
+)
+
+private val Sand = GroupColors(
+    container = Color(0xFFF5EFE8),
+    track = Color(0xFFDFCEB9),
+    accent = Color(0xFF9A8261),
+    content = Color(0xFF483B29),
+    contentVariant = Color(0xFF69583F),
+)
+
+private val Stone = GroupColors(
+    container = Color(0xFFEBF1F8),
+    track = Color(0xFFC9D2DD),
+    accent = Color(0xFF7B8798),
+    content = Color(0xFF373E47),
+    contentVariant = Color(0xFF525C68),
+)
+
+/** The order must not change, because groups are saved with a position in this list. */
+private val Palette = listOf(
+    Mint,
+    Lavender,
+    Peach,
+    Rose,
+    Honey,
+    Sky,
+    Lime,
+    Lilac,
+    Aqua,
+    Lemon,
+    Orchid,
+    Cornflower,
+    Sand,
+    Stone,
+)
+
+/** How many different colours [groupColors] can return. */
+val GROUP_COLOR_COUNT: Int = Palette.size
+
+/** Colour at the given position of the palette. Positions past the end start again from the first colour. */
+fun groupColors(colorIndex: Int): GroupColors = Palette[colorIndex.mod(Palette.size)]

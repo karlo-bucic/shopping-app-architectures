@@ -5,8 +5,9 @@
     <string name="list_empty">Prazna lista</string>
     <string name="all_groups">Sve</string>
     <string name="new_group">Nova grupa</string>
-    <string name="item_quantity">×%1$d</string>
+    <string name="item_quantity">%1$d %2$s</string>
     <string name="add_item">Dodaj stavku</string>
+    <string name="quantity">Količina</string>
     <string name="increase_quantity">Povećaj količinu</string>
     <string name="decrease_quantity">Smanji količinu</string>
     <string name="back">Natrag</string>
@@ -23,10 +24,30 @@
     <string name="list_name">Naziv</string>
     <string name="group">Grupa</string>
     <string name="new_group_name">Naziv nove grupe</string>
+    <string name="group_color">Boja grupe</string>
+    <string-array name="group_color_names">
+        <item>Mint</item>
+        <item>Lavanda</item>
+        <item>Breskva</item>
+        <item>Ruža</item>
+        <item>Med</item>
+        <item>Nebo</item>
+        <item>Limeta</item>
+        <item>Jorgovan</item>
+        <item>Tirkiz</item>
+        <item>Limun</item>
+        <item>Orhideja</item>
+        <item>Različak</item>
+        <item>Pijesak</item>
+        <item>Kamen</item>
+    </string-array>
     <string name="default_group_hint">Bez odabira lista ide u Ostalo</string>
     <string name="save_list">Spremi listu</string>
     <string name="delete_list_title">Obrisati listu?</string>
     <string name="delete_list_message">Lista „%1$s” i sve njezine stavke trajno će se obrisati.</string>
+    <string name="delete_group">Obriši grupu</string>
+    <string name="delete_group_title">Obrisati grupu?</string>
+    <string name="delete_group_message">Grupa „%1$s” i sve liste u njoj (%2$d) trajno će se obrisati.</string>
     <string name="cancel">Odustani</string>
     <string name="delete">Obriši</string>
 </resources>

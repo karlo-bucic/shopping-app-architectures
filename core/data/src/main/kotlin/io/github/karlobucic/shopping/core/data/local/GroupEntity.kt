@@ -7,4 +7,5 @@ import androidx.room.PrimaryKey
 internal data class GroupEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
+    val colorIndex: Int = 0,
 )

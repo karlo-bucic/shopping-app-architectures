@@ -4,6 +4,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import io.github.karlobucic.shopping.core.data.model.ItemUnit
 
 @Entity(
     tableName = "shopping_item",
@@ -23,4 +24,5 @@ internal data class ShoppingItemEntity(
     val name: String,
     val quantity: Int,
     val isBought: Boolean = false,
+    val unit: ItemUnit = ItemUnit.PIECE,
 )

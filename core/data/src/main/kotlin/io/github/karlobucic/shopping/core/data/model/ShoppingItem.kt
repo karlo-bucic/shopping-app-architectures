@@ -6,4 +6,5 @@ data class ShoppingItem(
     val name: String,
     val quantity: Int,
     val isBought: Boolean,
+    val unit: ItemUnit = ItemUnit.PIECE,
 )

@@ -28,10 +28,40 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.karlobucic.shopping.core.ui.R
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DeleteListDialog(
     listName: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    DeleteDialog(
+        title = stringResource(R.string.delete_list_title),
+        message = stringResource(R.string.delete_list_message, listName),
+        onConfirm = onConfirm,
+        onDismiss = onDismiss,
+    )
+}
+
+@Composable
+fun DeleteGroupDialog(
+    groupName: String,
+    listCount: Int,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    DeleteDialog(
+        title = stringResource(R.string.delete_group_title),
+        message = stringResource(R.string.delete_group_message, groupName, listCount),
+        onConfirm = onConfirm,
+        onDismiss = onDismiss,
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DeleteDialog(
+    title: String,
+    message: String,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -55,12 +85,9 @@ fun DeleteListDialog(
                         tint = scheme.onErrorContainer,
                     )
                 }
+                Text(text = title, style = MaterialTheme.typography.titleLarge)
                 Text(
-                    text = stringResource(R.string.delete_list_title),
-                    style = MaterialTheme.typography.titleLarge,
-                )
-                Text(
-                    text = stringResource(R.string.delete_list_message, listName),
+                    text = message,
                     style = MaterialTheme.typography.bodyMedium,
                     color = scheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,

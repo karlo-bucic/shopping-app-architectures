@@ -6,11 +6,14 @@ import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import io.github.karlobucic.shopping.core.testing.FakeShoppingRepository
 import io.github.karlobucic.shopping.core.ui.theme.ShoppingTheme
 import kotlinx.coroutines.runBlocking
@@ -57,12 +60,22 @@ class ListDetailScreenTest {
 
     @Test
     fun `quick add shows the new item`() {
-        composeRule.onNode(hasSetTextAction()).performTextInput("Jaja")
+        composeRule.onNode(hasSetTextAction() and hasContentDescription("Dodaj stavku")).performTextInput("Jaja")
         composeRule.onNodeWithContentDescription("Povećaj količinu").performClick()
         composeRule.onNode(hasContentDescription("Dodaj stavku") and hasClickAction() and !hasSetTextAction()).performClick()
 
         composeRule.onNodeWithText("Jaja").assertIsOff()
         composeRule.onNodeWithText("0/3").assertIsDisplayed()
+    }
+
+    @Test
+    fun `item can be added in grams`() {
+        composeRule.onNode(hasSetTextAction() and hasContentDescription("Dodaj stavku")).performTextInput("Meso")
+        composeRule.onNode(hasText("g") and isSelectable()).performClick()
+        composeRule.onNodeWithContentDescription("Količina").performTextReplacement("350")
+        composeRule.onNode(hasContentDescription("Dodaj stavku") and hasClickAction() and !hasSetTextAction()).performClick()
+
+        composeRule.onNodeWithText("350 g").assertIsDisplayed()
     }
 
     @Test

@@ -2,6 +2,7 @@ package io.github.karlobucic.shopping.mvvm.detail
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.karlobucic.shopping.core.data.model.ItemUnit
 import io.github.karlobucic.shopping.core.data.model.ShoppingItem
 import io.github.karlobucic.shopping.core.data.model.ShoppingListSummary
 import io.github.karlobucic.shopping.core.data.repository.ShoppingRepository
@@ -40,11 +41,28 @@ class ListDetailViewModel(
         _newItem.update { it.copy(name = name, isNameError = false) }
     }
 
-    fun changeNewItemQuantity(quantity: Int) {
-        _newItem.update { it.copy(quantity = quantity.coerceAtLeast(1)) }
+    /** Takes the typed quantity, or null when the field is empty. Zero counts as empty. */
+    fun changeNewItemQuantity(quantity: Int?) {
+        _newItem.update { form -> form.copy(quantity = quantity?.takeIf { it > 0 }) }
     }
 
-    /** Adds the new item. If the list already has it, the quantities are summed and it has to be bought again. */
+    fun increaseNewItemQuantity() {
+        _newItem.update { it.copy(quantity = it.itemQuantity().increased().amount) }
+    }
+
+    fun decreaseNewItemQuantity() {
+        _newItem.update { it.copy(quantity = it.itemQuantity().decreased().amount) }
+    }
+
+    /** Selects a unit and starts from its usual quantity, because 2 pieces say nothing about grams. */
+    fun changeNewItemUnit(unit: ItemUnit) {
+        _newItem.update { if (it.unit == unit) it else it.copy(unit = unit, quantity = unit.step) }
+    }
+
+    /**
+     * Adds the new item. If the list already has it, the quantities are summed and it has to be bought again.
+     * Quantities that cannot be summed, like pieces and grams, stay separate items.
+     */
     fun addNewItem() {
         val form = _newItem.value
         if (form.name.isBlank()) {
@@ -52,12 +70,16 @@ class ListDetailViewModel(
             return
         }
         _newItem.value = NewItemUiState()
+        val added = form.itemQuantity()
         viewModelScope.launch {
-            val existing = repository.observeItems(listId).first().find { it.name.isSameNameAs(form.name) }
+            val existing = repository.observeItems(listId).first().find {
+                it.name.isSameNameAs(form.name) && it.unit.kind == added.unit.kind
+            }
             if (existing == null) {
-                repository.addItem(listId, form.name.trim(), form.quantity)
+                repository.addItem(listId, form.name.trim(), added.amount, added.unit)
             } else {
-                repository.updateItem(existing.copy(quantity = existing.quantity + form.quantity, isBought = false))
+                val total = ItemQuantity(existing.quantity, existing.unit) + added
+                repository.updateItem(existing.copy(quantity = total.amount, unit = total.unit, isBought = false))
             }
         }
     }
@@ -89,6 +111,8 @@ class ListDetailViewModel(
             isDeleted = summary == null,
         )
     }
+
+    private fun NewItemUiState.itemQuantity() = ItemQuantity(quantity ?: defaultQuantity, unit)
 
     private fun String.isSameNameAs(other: String): Boolean =
         withoutSpaces().equals(other.withoutSpaces(), ignoreCase = true)
