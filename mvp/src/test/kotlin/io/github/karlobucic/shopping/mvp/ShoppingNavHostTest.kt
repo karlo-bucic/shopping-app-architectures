@@ -1,6 +1,9 @@
 package io.github.karlobucic.shopping.mvp
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -68,5 +71,17 @@ class ShoppingNavHostTest {
         }
 
         composeRule.onNodeWithText("Još nemaš nijednu listu").assertIsDisplayed()
+    }
+
+    @Test
+    fun `filter is kept while another screen is open`() {
+        runBlocking { repository.addList("Bauhaus", repository.addGroup("Alati")) }
+        composeRule.onNode(hasText("Hrana") and hasClickAction()).performClick()
+        composeRule.onNodeWithText("Tjedna kupovina").performClick()
+
+        composeRule.onNodeWithContentDescription("Natrag").performClick()
+
+        composeRule.onNode(hasText("Hrana") and hasClickAction()).assertIsSelected()
+        composeRule.onNodeWithText("Bauhaus").assertDoesNotExist()
     }
 }
